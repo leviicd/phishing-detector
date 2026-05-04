@@ -1,0 +1,301 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #060b14;
+  color: #e8f4ff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* Grid background animasi bergerak */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,120,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,120,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+  animation: moveGrid 15s linear infinite;
+}
+
+@keyframes moveGrid {
+  0% { background-position: 0 0; }
+  100% { background-position: 32px 32px; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 3rem;
+}
+
+.badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #0078ff;
+  background: rgba(0,120,255,0.1);
+  border: 1px solid rgba(0,120,255,0.25);
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 2px;
+}
+
+.logo {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: #0078ff;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  color: #e8f4ff;
+}
+
+h1 span { color: #0078ff; }
+
+.subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: #3a5a7a;
+  text-align: center;
+  margin: 0 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: fit-content;
+  animation: typing 3s steps(60, end);
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* === Main Card (Efek Melayang) === */
+.card {
+  width: 100%;
+  background: #0d1424;
+  border: 1px solid rgba(0,120,255,0.2);
+  border-radius: 14px;
+  padding: 1.75rem;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50% { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,120,255,0.05); }
+  100% { transform: translateY(0px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+
+.input-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #3a6a9a;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+#urlInput {
+  flex: 1;
+  background: #060b14; 
+  border: 1px solid rgba(0,120,255,0.25);
+  border-radius: 8px;
+  color: #a0c8f0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 12px 16px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+#urlInput:focus { 
+  border-color: #0078ff; 
+  box-shadow: 0 0 15px rgba(0,120,255,0.2);
+  background: #060b14;
+}
+
+#urlInput::placeholder { color: #2a3a4a; }
+
+#checkBtn {
+  background: #0078ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+#checkBtn:hover { background: #005fcc; }
+#checkBtn:active { transform: scale(0.97); }
+#checkBtn:disabled { background: #1a2a3a; color: #3a4a5a; cursor: not-allowed; }
+
+/* === Loader === */
+.loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* === Result Box === */
+#result {
+  margin-top: 1.25rem;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+#result.safe {
+  background: rgba(0,200,100,0.07);
+  border: 1px solid rgba(0,200,100,0.3);
+}
+
+#result.danger {
+  background: rgba(255,40,40,0.07);
+  border: 1px solid rgba(255,40,40,0.3);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.result-icon { font-size: 24px; }
+.result-text { font-size: 1.4rem; font-weight: 600; }
+
+#result.safe .result-text { color: #00c864; }
+#result.danger .result-text { color: #ff3232; }
+
+.result-url {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #3a5a7a;
+  word-break: break-all;
+  margin-bottom: 6px;
+}
+
+.result-conf {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: #3a5a7a;
+}
+
+/* === Stats === */
+.stats {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.stat-card {
+  flex: 1;
+  background: #0d1424;
+  border: 1px solid rgba(0,120,255,0.12);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.3rem;
+  color: #0078ff;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #3a5a7a;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+/* === Info Section === */
+.info-section {
+  width: 100%;
+  background: #0d1424;
+  border: 1px solid rgba(0,120,255,0.12);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.info-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #3a6a9a;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #5a8aaa;
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0078ff;
+  flex-shrink: 0;
+}
+
+/* Footer dengan Nama Diperbesar */
+footer {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px; 
+  color: #a0c8f0;  
+  text-align: center;
+  padding-bottom: 2rem;
+  letter-spacing: 1.5px; 
+  text-transform: uppercase; 
+  font-weight: 600; 
+  white-space: nowrap;
+}

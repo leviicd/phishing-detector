@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeGuard.AI — Sistem Deteksi Link Phishing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+
+    <div class="badge">JANGAN ASAL KLIK LINK BRO, CEK DULU DISINI!</div>
+    <div class="logo">[ LeGuard.AI ]</div>
+
+    <h1>Deteksi <span>Link Phishing</span><br>berbasis Machine Learning</h1>
+    <p class="subtitle">// Hybrid: VirusTotal API & Random Forest · 10 Fitur Struktural URL</p>
+
+    <!-- Main card -->
+    <div class="card">
+      <div class="input-label">MASUKKAN URL UNTUK DIANALISIS</div>
+      <div class="input-row">
+        <input type="text" id="urlInput"
+               placeholder="https://contoh-link.com"
+               onkeydown="if(event.key==='Enter') checkUrl()" />
+        <button id="checkBtn" onclick="checkUrl()">
+          <span id="btnText">ANALISIS</span>
+          <div class="loader" id="loader"></div>
+        </button>
+      </div>
+
+      <!-- Result -->
+      <div id="result">
+        <div class="result-header">
+          <div class="result-icon" id="resultIcon"></div>
+          <div class="result-text" id="resultText"></div>
+        </div>
+        <div class="result-url" id="resultUrl"></div>
+        <div class="result-conf" id="resultConf"></div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statAcc">96.7%</div>
+        <div class="stat-label">AKURASI</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10</div>
+        <div class="stat-label">FITUR URL</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11K+</div>
+        <div class="stat-label">DATA LATIH</div>
+      </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section">
+      <div class="info-title">FITUR YANG DIANALISIS SISTEM</div>
+      <div class="feature-grid">
+        <div class="feature-item"><div class="feature-dot"></div>IP Address pada Domain</div>
+        <div class="feature-item"><div class="feature-dot"></div>Penggunaan Tanda Hubung (-)</div>
+        <div class="feature-item"><div class="feature-dot"></div>Panjang Karakter URL</div>
+        <div class="feature-item"><div class="feature-dot"></div>Jumlah Subdomain</div>
+        <div class="feature-item"><div class="feature-dot"></div>Layanan URL Shortener</div>
+        <div class="feature-item"><div class="feature-dot"></div>Validitas SSL (HTTPS)</div>
+        <div class="feature-item"><div class="feature-dot"></div>Keberadaan Simbol '@'</div>
+        <div class="feature-item"><div class="feature-dot"></div>Port Non-Standar</div>
+        <div class="feature-item"><div class="feature-dot"></div>Redirect Ganda (//)</div>
+        <div class="feature-item"><div class="feature-dot"></div>Token 'HTTPS' pada Domain</div>
+      </div>
+    </div>
+
+    <footer>
+      Pahlevi Cendikia Muslim &nbsp;·&nbsp; Universitas Dian Nuswantoro &nbsp;·&nbsp; 2026
+    </footer>
+  </div>
+
+  <script>
+    async function checkUrl() {
+      const url = document.getElementById('urlInput').value.trim();
+      const btn = document.getElementById('checkBtn');
+      const btnText = document.getElementById('btnText');
+      const loader = document.getElementById('loader');
+      const result = document.getElementById('result');
+
+      if (!url) {
+        alert('Masukkan URL terlebih dahulu!');
+        return;
+      }
+
+      // Loading state
+      btn.disabled = true;
+      btnText.style.display = 'none';
+      loader.style.display = 'block';
+      result.style.display = 'none';
+
+      try {
+        const response = await fetch('/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url })
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error);
+          return;
+        }
+
+        // Tampilkan hasil
+        result.className = 'safe' === data.result ? 'safe' : 'danger';
+        result.style.display = 'block';
+
+        document.getElementById('resultIcon').textContent =
+          data.result === 'safe' ? '✓' : '⚠';
+        document.getElementById('resultText').textContent = data.message;
+        document.getElementById('resultUrl').textContent = '// URL: ' + data.url;
+        document.getElementById('resultConf').textContent =
+          '// Confidence: ' + data.confidence + '%';
+
+        // Update stat akurasi jika ada
+        if (data.model_accuracy) {
+          document.getElementById('statAcc').textContent = data.model_accuracy + '%';
+        }
+
+      } catch (err) {
+        alert('Gagal menghubungi server. Pastikan Flask sudah berjalan.');
+      } finally {
+        btn.disabled = false;
+        btnText.style.display = 'inline';
+        loader.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
