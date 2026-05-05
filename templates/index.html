@@ -77,9 +77,30 @@
     <footer>
       Pahlevi Cendikia Muslim &nbsp;·&nbsp; Universitas Dian Nuswantoro &nbsp;·&nbsp; 2026
     </footer>
+
+    <!-- Custom Alert Modal -->
+    <div class="modal-overlay" id="customAlert">
+      <div class="modal-box">
+        <div class="modal-icon">⚠</div>
+        <div class="modal-text" id="alertMessage">Masukkan Link Terlebih dahulu!</div>
+        <button class="modal-btn" onclick="closeAlert()">MENGERTI</button>
+      </div>
+    </div>
+
   </div>
 
   <script>
+    // Fungsi untuk memunculkan modal alert
+    function showAlert(message) {
+      document.getElementById('alertMessage').textContent = message;
+      document.getElementById('customAlert').classList.add('show');
+    }
+
+    // Fungsi untuk menutup modal alert
+    function closeAlert() {
+      document.getElementById('customAlert').classList.remove('show');
+    }
+
     async function checkUrl() {
       const url = document.getElementById('urlInput').value.trim();
       const btn = document.getElementById('checkBtn');
@@ -87,8 +108,9 @@
       const loader = document.getElementById('loader');
       const result = document.getElementById('result');
 
+      // Validasi input kosong menggunakan Custom Modal
       if (!url) {
-        alert('Masukkan URL terlebih dahulu!');
+        showAlert('Masukkan Link Terlebih dahulu!');
         return;
       }
 
@@ -107,8 +129,9 @@
 
         const data = await response.json();
 
+        // Validasi error dari server menggunakan Custom Modal
         if (data.error) {
-          alert('Error: ' + data.error);
+          showAlert('Error: ' + data.error);
           return;
         }
 
@@ -129,7 +152,8 @@
         }
 
       } catch (err) {
-        alert('Gagal menghubungi server. Pastikan Flask sudah berjalan.');
+        // Peringatan gagal koneksi menggunakan Custom Modal
+        showAlert('Gagal menghubungi server. Pastikan sistem sudah berjalan.');
       } finally {
         btn.disabled = false;
         btnText.style.display = 'inline';
